@@ -2,7 +2,9 @@ package com.example.patrimonioarquidiocesis.dao
 
 import androidx.room.Dao
 import androidx.room.Insert
+import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Transaction
 import androidx.room.Update
 import com.example.patrimonioarquidiocesis.model.RutaPatrimonial
 import kotlinx.coroutines.flow.Flow
@@ -10,7 +12,8 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface RutaDao {
 
-    @Insert
+    // REPLACE: si llega del backend con un id que ya existe, se actualiza
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertar(ruta: RutaPatrimonial): Long
 
     @Update
@@ -30,4 +33,18 @@ interface RutaDao {
 
     @Query("SELECT COUNT(*) FROM rutaPatrimonial")
     suspend fun contar(): Int
+
+    // ---- Sincronización con el backend ----
+    @Query("DELETE FROM rutaPatrimonial")
+    suspend fun borrarTodo()
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertarTodas(rutas: List<RutaPatrimonial>)
+
+    // La tabla queda igual a la del backend
+    @Transaction
+    suspend fun reemplazarTodo(rutas: List<RutaPatrimonial>) {
+        borrarTodo()
+        insertarTodas(rutas)
+    }
 }

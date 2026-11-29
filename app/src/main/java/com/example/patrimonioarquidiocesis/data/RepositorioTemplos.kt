@@ -1,26 +1,39 @@
 package com.example.patrimonioarquidiocesis.data
 
+import com.example.patrimonioarquidiocesis.data.remote.Backend
+import com.example.patrimonioarquidiocesis.data.remote.RetrofitClient
 import com.example.patrimonioarquidiocesis.model.Constantes
 import com.example.patrimonioarquidiocesis.model.DisponibilidadHoraria
 import com.example.patrimonioarquidiocesis.model.Templo
-import kotlinx.coroutines.delay
 import java.time.LocalDate
 
+// El catálogo de templos lo administra la Arquidiócesis: la app solo lo consulta al backend.
+// Si el backend está apagado se usan los datos de ejemplo (DatosEjemplo).
 object RepositorioTemplos {
 
-    suspend fun  listarTemplos(): List<Templo>{
-        delay(1000)
-        return DatosEjemplo.templos
+    private val api = RetrofitClient.patrimonioApi
+
+    // Lo que ya llegó del backend se guarda en memoria para no pedirlo en cada pantalla
+    private var templos: List<Templo>? = null
+    private val horarios = mutableMapOf<Int, List<DisponibilidadHoraria>>()
+
+    suspend fun listarTemplos(): List<Templo> {
+        templos?.let { return it }
+        val remotos = Backend.intentar { api.listarTemplos() } ?: return DatosEjemplo.templos
+        templos = remotos
+        return remotos
     }
 
     suspend fun obtenerTemplo(temploId: Int): Templo? {
-        delay(500)
-        return DatosEjemplo.templos.find {it.temploId == temploId}
+        return listarTemplos().find { it.temploId == temploId }
     }
 
     suspend fun horariosDe(temploId: Int): List<DisponibilidadHoraria> {
-        delay(500)
-        return DatosEjemplo.horarios.filter { it.temploId == temploId }
+        horarios[temploId]?.let { return it }
+        val remotos = Backend.intentar { api.horariosDe(temploId) }
+            ?: return DatosEjemplo.horarios.filter { it.temploId == temploId }
+        horarios[temploId] = remotos
+        return remotos
     }
 
     suspend fun estadoActualDe(temploId: Int): String {
@@ -31,8 +44,4 @@ object RepositorioTemplos {
 
         return horarioDeHoy?.estado ?: Constantes.ESTADO_CERRADO
     }
-
-
-
-    //FIN//
 }

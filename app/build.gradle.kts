@@ -22,9 +22,9 @@ android {
 
     buildTypes {
         release {
+            // Desactivado: con packageScope, R8 deja inaccesible kotlin.sequences y la app se cierra al abrir
             optimization {
-                enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
+                enable = false
             }
         }
     }
@@ -56,6 +56,8 @@ dependencies {
     implementation(libs.androidx.room.ktx)
     ksp(libs.androidx.room.compiler)
     implementation(libs.google.code.scanner)
+    implementation(libs.retrofit)                  // Llamadas HTTP al backend
+    implementation(libs.retrofit.converter.gson)   // Gson: convierte JSON <-> data class
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)

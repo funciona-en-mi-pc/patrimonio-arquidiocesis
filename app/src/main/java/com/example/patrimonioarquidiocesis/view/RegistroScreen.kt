@@ -40,7 +40,7 @@ fun RegistroScreen(
     ) {
         Text(text = "Crea tu cuenta",
             fontSize = 23.sp)
-        Text(text = "Unete a la red para explorar templos, planificar visitas y coordinar rutas patrimoniales.")
+        Text(text = "Únete a la red para explorar templos, planificar visitas y coordinar rutas patrimoniales.")
 
         OutlinedTextField(
             value = registroViewModel.nombre,
@@ -52,7 +52,7 @@ fun RegistroScreen(
         OutlinedTextField(
             value = registroViewModel.mail,
             onValueChange = { registroViewModel.cambiarMail(it) },
-            label = {Text("Correo Eletronico")},
+            label = {Text("Correo electrónico")},
             modifier = Modifier.fillMaxWidth()
         )
 
@@ -64,7 +64,7 @@ fun RegistroScreen(
             visualTransformation = PasswordVisualTransformation()
         )
 
-        Text(text = "¿Como participas en la red?")
+        Text(text = "¿Cómo participas en la red?")
 
         BotontipoParticipacion(
             texto = "Turista",
@@ -90,7 +90,7 @@ fun RegistroScreen(
                 modifier = Modifier.fillMaxWidth()
             )
         }
-        Text(text = "Los perfiles de Encargado de templo se habilitan por la adminitraciopn de cada reciento. ")
+        Text(text = "Los perfiles de Encargado de templo los habilita la administración de cada recinto.")
 
         Button(
             onClick = { registroViewModel.crearCuenta { onRegistroExitoso() } },
