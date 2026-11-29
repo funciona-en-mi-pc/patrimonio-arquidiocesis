@@ -18,7 +18,8 @@ repositories {
 dependencies {
     implementation("org.springframework.boot:spring-boot-starter-web")        // API REST (controllers)
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")   // Entidades + repositorios
-    runtimeOnly("com.h2database:h2")                                          // Base de datos en memoria
+    runtimeOnly("org.postgresql:postgresql")                                  // Driver de PostgreSQL
+    testRuntimeOnly("com.h2database:h2")                                      // BD en memoria solo para los tests
     compileOnly("org.projectlombok:lombok")                                   // @Data: getters y setters
     annotationProcessor("org.projectlombok:lombok")
     testImplementation("org.springframework.boot:spring-boot-starter-test")
