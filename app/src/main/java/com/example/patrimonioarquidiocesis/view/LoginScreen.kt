@@ -31,12 +31,12 @@ fun LoginScreen(
             .padding(32.dp)
     ){
         Text(text = "Red de Patrimonio")
-        Text(text = "Templos, rutas y memoria viva de la Arquidiocesis de Santiago")
+        Text(text = "Templos, rutas y memoria viva de la Arquidiócesis de Santiago")
 
         OutlinedTextField(
             value = loginViewModel.email,
             onValueChange = { loginViewModel.cambiarEmail(it) },
-            label = { Text("Correo electronico") },
+            label = { Text("Correo electrónico") },
             modifier = Modifier.fillMaxWidth()
         )
 
@@ -52,13 +52,13 @@ fun LoginScreen(
             onClick = { loginViewModel.iniciarSesion(onLoginExitoso) },
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text(text = "Iniciar Sesion")
+            Text(text = "Iniciar sesión")
         }
 
         Text(text = loginViewModel.mensaje)
 
         TextButton(onClick = onIrRegistro) {
-            Text(text ="¿No tiene cuenta? Registrate")
+            Text(text = "¿No tienes cuenta? Regístrate")
         }
     }
 }
