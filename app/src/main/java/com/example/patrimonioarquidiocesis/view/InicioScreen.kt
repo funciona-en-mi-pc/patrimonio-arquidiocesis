@@ -1,8 +1,9 @@
 package com.example.patrimonioarquidiocesis.view
 
 import android.widget.Toast
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material3.CircularProgressIndicator
@@ -25,16 +25,18 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
+import com.example.patrimonioarquidiocesis.R
 import com.example.patrimonioarquidiocesis.model.Constantes
 import com.example.patrimonioarquidiocesis.navigation.Rutas
-import com.example.patrimonioarquidiocesis.ui.theme.PiedraOscura
-import com.example.patrimonioarquidiocesis.ui.theme.Tinta
 import com.example.patrimonioarquidiocesis.view.components.TemploCard
 import com.example.patrimonioarquidiocesis.viewmodel.InicioViewModel
 import com.google.mlkit.vision.codescanner.GmsBarcodeScanning
@@ -76,17 +78,16 @@ fun InicioScreen(
                 }
             }
 
-            // Mapa simulado en el mockup
-            Box(
+            // Mapa: por ahora solo una imagen de ejemplo
+            Image(
+                painter = painterResource(R.drawable.mapa_ejemplo),
+                contentDescription = "Mapa",
+                contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(200.dp)
-                    .background(PiedraOscura, RoundedCornerShape(16.dp)),
-                contentAlignment = Alignment.Center
-            ) {
-                // El fondo siempre es claro, así que el texto va oscuro también en tema oscuro
-                Text(text = "Mapa interactivo", color = Tinta)
-            }
+                    .clip(RoundedCornerShape(16.dp))
+            )
 
             // QR: cada templo tiene un QR con su temploId; al leerlo se abre su Ficha
             OutlinedButton(
