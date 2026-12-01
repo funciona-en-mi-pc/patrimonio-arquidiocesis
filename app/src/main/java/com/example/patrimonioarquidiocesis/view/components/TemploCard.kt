@@ -1,7 +1,5 @@
 package com.example.patrimonioarquidiocesis.view.components
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -16,7 +14,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.patrimonioarquidiocesis.model.Templo
-import com.example.patrimonioarquidiocesis.ui.theme.DoradoClaro
 import com.example.patrimonioarquidiocesis.ui.theme.TintaSuave
 
 @Composable
@@ -29,12 +26,12 @@ fun TemploCard(
         onClick = onClick,
         modifier = Modifier.width(220.dp)
     ) {
-        // Franja de color arriba (en el mockup va la foto del templo)
-        Box(
+        // Foto del templo arriba (si no tiene, franja dorada)
+        FotoTemplo(
+            temploId = templo.temploId,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(90.dp)
-                .background(DoradoClaro)
         )
 
         Column(modifier = Modifier.padding(12.dp)) {

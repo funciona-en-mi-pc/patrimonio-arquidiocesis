@@ -26,16 +26,21 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.example.patrimonioarquidiocesis.navigation.Rutas
-import com.example.patrimonioarquidiocesis.ui.theme.DoradoClaro
 import com.example.patrimonioarquidiocesis.ui.theme.TintaSuave
 import com.example.patrimonioarquidiocesis.view.components.Cargando
 import com.example.patrimonioarquidiocesis.view.components.EstadoChip
+import com.example.patrimonioarquidiocesis.view.components.FotoTemplo
+import com.example.patrimonioarquidiocesis.view.components.fotoDeTemplo
 import com.example.patrimonioarquidiocesis.viewmodel.FichaTemploViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -77,18 +82,36 @@ fun FichaTemploScreen(
                     .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                // Portada (en el mockup va una foto del templo)
+                // Portada: foto del templo con el nombre encima (si no tiene foto, fondo dorado)
+                val conFoto = fotoDeTemplo(LocalContext.current, datos.temploId) != 0
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(140.dp)
-                        .background(DoradoClaro, RoundedCornerShape(16.dp))
-                        .padding(16.dp),
+                        .height(180.dp)
+                        .clip(RoundedCornerShape(16.dp)),
                     contentAlignment = Alignment.BottomStart
                 ) {
-                    Column {
-                        Text(text = datos.nombreOficial, fontSize = 22.sp, fontWeight = FontWeight.Bold)
-                        Text(text = datos.direccion, fontSize = 13.sp, color = TintaSuave)
+                    FotoTemplo(temploId = datos.temploId, modifier = Modifier.matchParentSize())
+                    if (conFoto) {
+                        // Sombra abajo para que el texto blanco se lea sobre cualquier foto
+                        Box(
+                            modifier = Modifier
+                                .matchParentSize()
+                                .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.7f))))
+                        )
+                    }
+                    Column(modifier = Modifier.padding(16.dp)) {
+                        Text(
+                            text = datos.nombreOficial,
+                            fontSize = 22.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = if (conFoto) Color.White else Color.Unspecified
+                        )
+                        Text(
+                            text = datos.direccion,
+                            fontSize = 13.sp,
+                            color = if (conFoto) Color.White else TintaSuave
+                        )
                     }
                 }
 
